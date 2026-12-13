@@ -2,336 +2,67 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quant projects</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quant projects - Serhan Yokuş</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f6f6f7,#1c1d20);--ink:light-dark(#0b0b0c,#ececee);--mute:light-dark(#5b5d63,#a0a3aa);--line:light-dark(#c9cacf,#33353a);--acc:#ff4f00;--grey:light-dark(#8a8c92,#7c7f86);--blue:light-dark(#1d4ed8,#6d9bff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:500;margin:0 0 12px;letter-spacing:-.02em}
-h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;font-weight:500;margin:0 0 10px;letter-spacing:-.01em}
-p{margin:0 0 12px;max-width:68ch}
-.lead{font-size:18px;color:var(--mute)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,4vw,56px);align-items:center}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
-.nav a:hover{border-color:var(--acc)}
-.note{font-size:13px;color:var(--mute);margin-top:14px}
-svg.chart{width:100%;display:block;overflow:visible}
-.figure{background:var(--card);border-radius:14px;padding:16px 16px 8px}
-.proj{border-top:2px solid var(--ink)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,48px);margin-top:18px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
-.tags span{background:var(--card);border-radius:6px;padding:3px 9px;font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
-.stat b{display:block;font-size:26px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat small{color:var(--mute);font-size:13px}
-.stat.hi b{color:var(--acc)}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-button.pri{background:var(--ink);color:var(--bg)}
-button:focus-visible,.nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-details{margin-top:8px}
-summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:44px;display:flex;align-items:center}
-pre{background:var(--card);border-radius:10px;padding:14px;font:13px/1.5 "Geist Mono",ui-monospace,monospace;overflow-x:auto;margin:6px 0 0}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin:6px 0 4px}
-.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
-footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-@media(max-width:820px){.hero,.grid{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  body {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.6;
+    color: #222;
+  }
+  h1 { margin-bottom: 4px; }
+  .sub { color: #666; margin-top: 0; }
+  .project {
+    border-top: 1px solid #ddd;
+    padding: 18px 0;
+  }
+  .project h2 { font-size: 1.2em; margin: 0 0 6px; }
+  .tags { color: #666; font-size: 0.9em; }
+  a { color: #0645ad; }
+  footer { border-top: 1px solid #ddd; margin-top: 20px; padding-top: 12px; color: #666; font-size: 0.9em; }
 </style>
 </head>
 <body>
 
-<header class="band">
- <div class="wrap hero">
-  <div>
-   <h1>Quant projects in Python</h1>
-   <p class="lead">Four projects that cover a full quant workflow: a trading signal, two risk models and a market-neutral strategy. Each one is a Colab notebook that pulls real prices from Yahoo Finance.</p>
-   <p>Serhan Yokuş · Economics, Istanbul Technical University</p>
-   <nav class="nav">
-    <a href="#ma">Moving-average backtester</a>
-    <a href="#mc">Monte Carlo risk</a>
-    <a href="#mv">Efficient frontier</a>
-    <a href="#pairs">Pairs trading</a>
-   </nav>
-  </div>
-  <div class="figure">
-   <div class="legend"><span><i style="background:var(--acc)"></i>Max-Sharpe portfolio</span><span><i style="background:var(--blue)"></i>Min-variance portfolio</span><span><i style="background:var(--ink)"></i>Frontier</span></div>
-   <svg class="chart" id="heroChart" height="360" role="img" aria-label="Efficient frontier over a cloud of random portfolios"></svg>
-  </div>
- </div>
- <div class="wrap"><p class="note">Every chart on this page is computed in your browser from simulated prices, to show how each method behaves. The notebooks run the same methods on real market data.</p></div>
-</header>
+<h1>Quant projects</h1>
+<p class="sub">Small Python projects on backtesting, risk and portfolio construction. Serhan Yokuş, Economics at ITU.</p>
 
-<section class="band proj" id="ma"><div class="wrap">
- <h2>Moving-average crossover backtester</h2>
- <div class="grid">
-  <div>
-   <p>Go long when the 50-day average crosses above the 200-day average and move to cash when it crosses back. The signal is lagged one day, so the backtest never trades on information it couldn't have had, and every switch pays a transaction cost.</p>
-   <p>The notebook also scores every window pair on an in-sample period and re-tests the best one out of sample, which shows how easily a rule gets curve-fitted.</p>
-   <div class="tags"><span>look-ahead bias</span><span>transaction costs</span><span>overfitting</span><span>out-of-sample test</span></div>
-   <div class="stats" id="maStats"></div>
-   <div class="btns"><button class="pri" data-run="ma">New simulation</button><button data-dl="01_ma_crossover_backtester.ipynb">Download notebook</button></div>
-   <details><summary>Key code</summary><pre>signal   = (px.rolling(50).mean() &gt; px.rolling(200).mean()).astype(float)
-position = signal.shift(1).fillna(0)          # trade the next day: no look-ahead
-trades   = position.diff().abs().fillna(0)
-strategy = position * px.pct_change() - trades * cost_bps / 1e4</pre></details>
-  </div>
-  <div class="figure">
-   <div class="legend"><span><i style="background:var(--acc)"></i>MA 50/200 strategy</span><span><i style="background:var(--grey)"></i>Buy and hold</span></div>
-   <svg class="chart" id="maChart" height="320" role="img" aria-label="Growth of 1 for the strategy and buy and hold"></svg>
-  </div>
- </div>
-</div></section>
+<div class="project">
+  <h2>1. Moving average crossover backtest</h2>
+  <p>50/200 day moving average rule on SPY compared with buy and hold. Includes transaction costs, drawdowns, and a parameter grid on 2005-2017 that is then tested on 2018 onwards to see how much it overfits.</p>
+  <p class="tags">pandas, backtesting, look-ahead bias, out of sample testing</p>
+  <a href="notebooks/01_ma_crossover_backtester.ipynb">notebook</a> |
+  <a href="https://colab.research.google.com/github/serhanyokus/quant-projects/blob/main/notebooks/01_ma_crossover_backtester.ipynb">open in Colab</a>
+</div>
 
-<section class="band proj" id="mc"><div class="wrap">
- <h2>Monte Carlo portfolio risk</h2>
- <div class="grid">
-  <div>
-   <p>A four-asset portfolio (US stocks, long bonds, gold, international stocks) is simulated 10,000 times over 12 months. Value at Risk is the loss you exceed in only 5% of outcomes; Expected Shortfall is the average loss inside that worst 5%.</p>
-   <p>The notebook compares a normal model with a bootstrap of real months, and runs a stress case with higher volatility and correlations pushed to 0.8.</p>
-   <div class="tags"><span>VaR vs Expected Shortfall</span><span>fat tails</span><span>drawdown risk</span><span>stress testing</span></div>
-   <div class="stats" id="mcStats"></div>
-   <div class="btns"><button class="pri" data-run="mc">New simulation</button><button data-dl="02_monte_carlo_portfolio_risk.ipynb">Download notebook</button></div>
-   <details><summary>Key code</summary><pre>draws = rng.multivariate_normal(mu, cov, size=(n_sims, horizon))
-port  = draws @ weights                       # monthly portfolio returns
-paths = value * np.cumprod(1 + port, axis=1)
-end   = paths[:, -1] / value - 1
-var95 = -np.quantile(end, 0.05)
-es95  = -end[end &lt;= -var95].mean()</pre></details>
-  </div>
-  <div class="figure">
-   <div class="legend"><span><i style="background:var(--acc)"></i>Median path</span><span><i style="background:var(--acc);opacity:.45"></i>25–75%</span><span><i style="background:var(--acc);opacity:.18"></i>5–95%</span></div>
-   <svg class="chart" id="mcChart" height="320" role="img" aria-label="Fan chart of simulated portfolio value over 12 months"></svg>
-  </div>
- </div>
-</div></section>
+<div class="project">
+  <h2>2. Monte Carlo VaR and Expected Shortfall</h2>
+  <p>10,000 simulated 12 month paths for a SPY / TLT / GLD / EFA portfolio. VaR and ES from a multivariate normal model and from bootstrapping historical months, plus a stress scenario with higher volatility and correlations.</p>
+  <p class="tags">numpy, Monte Carlo, VaR, ES, stress testing</p>
+  <a href="notebooks/02_monte_carlo_portfolio_risk.ipynb">notebook</a> |
+  <a href="https://colab.research.google.com/github/serhanyokus/quant-projects/blob/main/notebooks/02_monte_carlo_portfolio_risk.ipynb">open in Colab</a>
+</div>
 
-<section class="band proj" id="mv"><div class="wrap">
- <h2>Markowitz efficient frontier</h2>
- <div class="grid">
-  <div>
-   <p>For each target return, mean-variance optimisation finds the long-only portfolio with the lowest volatility. The curve that results is the efficient frontier; the minimum-variance portfolio sits at its left tip and the maximum-Sharpe portfolio where the capital market line touches it.</p>
-   <p>The notebook solves the frontier exactly with SciPy, then bootstraps the history 200 times to show how unstable the "optimal" weights are, the main practical weakness of the method.</p>
-   <div class="tags"><span>mean-variance</span><span>covariance</span><span>capital market line</span><span>estimation error</span></div>
-   <div class="stats" id="mvStats"></div>
-   <div class="btns"><button class="pri" data-run="mv">New simulation</button><button data-dl="03_markowitz_efficient_frontier.ipynb">Download notebook</button></div>
-   <details><summary>Key code</summary><pre>budget = {"type": "eq", "fun": lambda w: w.sum() - 1}
-bounds = [(0, 0.40)] * n                     # long only, 40% cap
-max_sharpe = minimize(lambda w: -(w @ mu - rf) / np.sqrt(w @ cov @ w),
-                      w0, bounds=bounds, constraints=[budget], method="SLSQP").x</pre></details>
-  </div>
-  <div class="figure">
-   <div class="legend"><span>Each dot is a random long-only portfolio, coloured by Sharpe ratio</span></div>
-   <svg class="chart" id="mvChart" height="320" role="img" aria-label="Random portfolios with the efficient frontier"></svg>
-   <p class="note">The frontier here is traced from 20,000 random portfolios; the notebook solves it exactly.</p>
-  </div>
- </div>
-</div></section>
+<div class="project">
+  <h2>3. Markowitz efficient frontier</h2>
+  <p>Long-only mean-variance optimisation for 8 stocks and ETFs with a 40% weight cap. Minimum variance and maximum Sharpe portfolios, the capital market line, and a bootstrap to see how unstable the optimal weights are.</p>
+  <p class="tags">scipy.optimize, portfolio theory, estimation error</p>
+  <a href="notebooks/03_markowitz_efficient_frontier.ipynb">notebook</a> |
+  <a href="https://colab.research.google.com/github/serhanyokus/quant-projects/blob/main/notebooks/03_markowitz_efficient_frontier.ipynb">open in Colab</a>
+</div>
 
-<section class="band proj" id="pairs"><div class="wrap">
- <h2>Pairs trading with cointegration</h2>
- <div class="grid">
-  <div>
-   <p>Coca-Cola and PepsiCo move together, but correlation isn't enough: the strategy needs the price gap itself to mean-revert. An Engle–Granger test checks that on a formation period, which also sets the hedge ratio. Trades open when the spread's z-score passes ±2 and close near zero.</p>
-   <p>Trading runs only on the later period, so the result isn't fitted to the data it's judged on. The notebook also estimates the spread's Ornstein–Uhlenbeck half-life.</p>
-   <div class="tags"><span>cointegration</span><span>hedge ratio</span><span>mean reversion</span><span>market neutral</span></div>
-   <div class="stats" id="pStats"></div>
-   <div class="btns"><button class="pri" data-run="pairs">New simulation</button><button data-dl="04_pairs_trading_cointegration.ipynb">Download notebook</button></div>
-   <details><summary>Key code</summary><pre>t_stat, p_value, _ = coint(form["KO"], form["PEP"])
-beta   = sm.OLS(form["KO"], sm.add_constant(form["PEP"])).fit().params["PEP"]
-spread = logp["KO"] - beta * logp["PEP"]
-z      = (spread - spread.rolling(60).mean()) / spread.rolling(60).std()</pre></details>
-  </div>
-  <div class="figure">
-   <div class="legend"><span><i style="background:var(--ink)"></i>Spread z-score</span><span><i style="background:var(--acc)"></i>Entry at ±2</span><span><i style="background:var(--blue)"></i>Exit at ±0.5</span></div>
-   <svg class="chart" id="pChart" height="220" role="img" aria-label="Spread z-score with entry and exit bands"></svg>
-   <div class="legend"><span><i style="background:var(--acc)"></i>Strategy equity, trading period</span></div>
-   <svg class="chart" id="pEq" height="140" role="img" aria-label="Equity curve of the pairs strategy"></svg>
-  </div>
- </div>
-</div></section>
+<div class="project">
+  <h2>4. Pairs trading: KO vs PEP</h2>
+  <p>Engle-Granger cointegration test and hedge ratio estimated on 2015-2021, then a z-score entry/exit rule traded on 2022 onwards. Also estimates the half life of the spread.</p>
+  <p class="tags">statsmodels, cointegration, mean reversion</p>
+  <a href="notebooks/04_pairs_trading_cointegration.ipynb">notebook</a> |
+  <a href="https://colab.research.google.com/github/serhanyokus/quant-projects/blob/main/notebooks/04_pairs_trading_cointegration.ipynb">open in Colab</a>
+</div>
 
-<footer class="band"><div class="wrap">
- <p>Built with pandas, NumPy, SciPy, statsmodels, matplotlib and yfinance. To run a notebook, open it in Google Colab and choose Runtime → Run all; tickers and dates are set in its first cell, and Borsa İstanbul tickers end in .IS.</p>
- <p id="dlNote"></p>
-</div></footer>
+<footer>Data from Yahoo Finance via yfinance. Code on <a href="https://github.com/serhanyokus/quant-projects">GitHub</a>.</footer>
 
-<script>
-{
-const NS = "http://www.w3.org/2000/svg";
-let seed = 20261213;
-const rand = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const randn = () => { let u = 0, v = 0; while (!u) u = rand(); while (!v) v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-const pct = (x, d = 1) => (x * 100).toFixed(d) + "%";
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const quant = (a, q) => { const s = [...a].sort((x, y) => x - y); const i = (s.length - 1) * q, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo); };
-const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
-const sd = a => { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)); };
-const chol = A => { const n = A.length, L = A.map(r => r.map(() => 0)); for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { let s = A[i][j]; for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k]; L[i][j] = i === j ? Math.sqrt(s) : s / L[j][j]; } return L; };
-function stats(rets) { const w = []; let v = 1; for (const r of rets) { v *= 1 + r; w.push(v); } let pk = 1, dd = 0; for (const x of w) { pk = Math.max(pk, x); dd = Math.min(dd, x / pk - 1); } const yrs = rets.length / 252; return { cagr: v ** (1 / yrs) - 1, sharpe: mean(rets) / sd(rets) * Math.sqrt(252), mdd: dd, wealth: w }; }
-function statHTML(items) { return items.map(([v, l, hi]) => `<div class="stat${hi ? " hi" : ""}"><b>${v}</b><small>${l}</small></div>`).join(""); }
-
-function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
-function frame(svg, xr, yr, opt) {
-  svg.innerHTML = "";
-  const W = svg.clientWidth || 600, H = +svg.getAttribute("height"), m = { l: 52, r: 10, t: 8, b: opt.xlab ? 28 : 8 };
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const tf = opt.log ? Math.log : x => x;
-  const [y0, y1] = [tf(yr[0]), tf(yr[1])];
-  const X = x => m.l + (x - xr[0]) / (xr[1] - xr[0]) * (W - m.l - m.r);
-  const Y = y => H - m.b - (tf(y) - y0) / (y1 - y0) * (H - m.t - m.b);
-  const ink = css("--mute"), line = css("--line");
-  const ticks = opt.yticks || niceTicks(yr[0], yr[1], 4);
-  for (const t of ticks) { el("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: line, "stroke-width": 1 }, svg); const tx = el("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end", fill: ink, "font-size": 12 }, svg); tx.textContent = opt.yfmt ? opt.yfmt(t) : t; }
-  if (opt.xlab) for (const t of opt.xticks) { const tx = el("text", { x: X(t), y: H - 8, "text-anchor": "middle", fill: ink, "font-size": 12 }, svg); tx.textContent = opt.xlab(t); }
-  return { X, Y, W, H, m };
-}
-function niceTicks(a, b, n) { const span = b - a, step0 = span / n, p = 10 ** Math.floor(Math.log10(step0)), f = step0 / p, step = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; const out = []; for (let t = Math.ceil(a / step) * step; t <= b + 1e-9; t += step) out.push(+t.toFixed(10)); return out; }
-function path(svg, xs, ys, f, attrs) { let d = ""; ys.forEach((y, i) => { if (y == null || isNaN(y)) return; d += (d ? "L" : "M") + f.X(xs[i]).toFixed(1) + "," + f.Y(y).toFixed(1); }); return el("path", Object.assign({ d, fill: "none" }, attrs), svg); }
-function area(svg, xs, lo, hi, f, attrs) { let d = ""; xs.forEach((x, i) => d += (i ? "L" : "M") + f.X(x) + "," + f.Y(hi[i])); for (let i = xs.length - 1; i >= 0; i--) d += "L" + f.X(xs[i]) + "," + f.Y(lo[i]); return el("path", Object.assign({ d: d + "Z" }, attrs), svg); }
-const yearTicks = (n, start) => { const t = []; for (let i = 0; i <= n; i += 252 * 2) t.push(i); return t; };
-
-/* 1. MA crossover */
-let ma = null;
-function runMA() {
-  const N = 252 * 12; let p = 100, drift = 0.0004; const px = [];
-  for (let i = 0; i < N; i++) { if (i % 500 === 0) drift = rand() < 0.65 ? 0.0009 : -0.0013; p *= Math.exp(drift + 0.010 * randn()); px.push(p); }
-  const avg = (k, i) => { if (i < k - 1) return null; let s = 0; for (let j = i - k + 1; j <= i; j++) s += px[j]; return s / k; };
-  const r = [], s = []; let pos = 0, prevSig = 0;
-  for (let i = 1; i < N; i++) { const ret = px[i] / px[i - 1] - 1; const trade = Math.abs(pos - prevSig); s.push(prevSig * ret - trade * 0.001); pos = prevSig; const a = avg(50, i), b = avg(200, i); prevSig = a != null && b != null && a > b ? 1 : 0; r.push(ret); }
-  ma = { bh: stats(r), st: stats(s) };
-  document.getElementById("maStats").innerHTML = statHTML([[pct(ma.st.cagr), "Strategy CAGR", 1], [pct(ma.bh.cagr), "Buy-and-hold CAGR"], [pct(ma.st.mdd, 0), "Strategy max drawdown", 1], [pct(ma.bh.mdd, 0), "Buy-and-hold max drawdown"]]);
-  drawMA();
-}
-function drawMA() {
-  const svg = document.getElementById("maChart"), all = [...ma.bh.wealth, ...ma.st.wealth];
-  const lo = Math.min(...all) * 0.9, hi = Math.max(...all) * 1.1, xs = ma.bh.wealth.map((_, i) => i);
-  const yt = [0.25, 0.5, 1, 2, 4, 8, 16].filter(t => t >= lo && t <= hi);
-  const f = frame(svg, [0, xs.length], [lo, hi], { log: true, yticks: yt, yfmt: t => t + "×", xlab: t => "Year " + t / 252, xticks: yearTicks(xs.length) });
-  path(svg, xs, ma.bh.wealth, f, { stroke: css("--grey"), "stroke-width": 1.5 });
-  path(svg, xs, ma.st.wealth, f, { stroke: css("--acc"), "stroke-width": 2 });
-}
-
-/* 2. Monte Carlo */
-let mc = null;
-function runMC() {
-  const muA = [0.09, 0.04, 0.05, 0.07], volA = [0.16, 0.14, 0.15, 0.17], w = [0.5, 0.2, 0.15, 0.15];
-  const C = [[1, -0.2, 0.05, 0.85], [-0.2, 1, 0.3, -0.15], [0.05, 0.3, 1, 0.1], [0.85, -0.15, 0.1, 1]];
-  const cov = C.map((r, i) => r.map((c, j) => c * volA[i] * volA[j] / 12)), L = chol(cov), mu = muA.map(x => x / 12);
-  const S = 10000, T = 12, paths = Array.from({ length: T + 1 }, () => new Float64Array(S));
-  const first = new Float64Array(S);
-  for (let s = 0; s < S; s++) { let v = 100000; paths[0][s] = v; for (let t = 1; t <= T; t++) { const z = [randn(), randn(), randn(), randn()]; let pr = 0; for (let i = 0; i < 4; i++) { let x = mu[i]; for (let k = 0; k <= i; k++) x += L[i][k] * z[k]; pr += w[i] * x; } if (t === 1) first[s] = pr; v *= 1 + pr; paths[t][s] = v; } }
-  const end = Array.from(paths[T], v => v / 100000 - 1), var95 = -quant(end, 0.05), tail = end.filter(x => x <= -var95), es95 = -mean(tail);
-  mc = { q: [0.05, 0.25, 0.5, 0.75, 0.95].map(q => paths.map(p => quant(p, q))) };
-  document.getElementById("mcStats").innerHTML = statHTML([[pct(var95), "12-month VaR, 95%", 1], [pct(es95), "12-month Expected Shortfall, 95%", 1], [pct(end.filter(x => x < 0).length / S, 0), "Chance of a loss over 12 months"]]);
-  drawMC();
-}
-function drawMC() {
-  const svg = document.getElementById("mcChart"), xs = [...Array(13).keys()];
-  const lo = Math.min(...mc.q[0]) * 0.97, hi = Math.max(...mc.q[4]) * 1.02;
-  const f = frame(svg, [0, 12], [lo, hi], { yfmt: t => "$" + Math.round(t / 1000) + "k", xlab: t => t ? "Month " + t : "Now", xticks: [0, 3, 6, 9, 12] });
-  const a = css("--acc");
-  area(svg, xs, mc.q[0], mc.q[4], f, { fill: a, opacity: 0.16 });
-  area(svg, xs, mc.q[1], mc.q[3], f, { fill: a, opacity: 0.32 });
-  path(svg, xs, mc.q[2], f, { stroke: a, "stroke-width": 2.5 });
-}
-
-/* 3. Markowitz */
-let mv = null;
-function runMV() {
-  const n = 6, rf = 0.04, mu = [], vol = [];
-  for (let i = 0; i < n; i++) { vol.push(0.12 + rand() * 0.22); mu.push(0.03 + vol[i] * (0.25 + rand() * 0.35)); }
-  const F = [...Array(n)].map(() => rand() * 0.8 + 0.2), cov = mu.map((_, i) => mu.map((_, j) => (i === j ? 1 : 0.65 * F[i] * F[j]) * vol[i] * vol[j]));
-  const pts = [];
-  for (let k = 0; k < 20000; k++) { let g = [...Array(n)].map(() => (-Math.log(rand())) ** (k % 3 ? 1 : 3)); const s = g.reduce((a, b) => a + b, 0); g = g.map(x => x / s); let r = 0, v = 0; for (let i = 0; i < n; i++) { r += g[i] * mu[i]; for (let j = 0; j < n; j++) v += g[i] * g[j] * cov[i][j]; } v = Math.sqrt(v); pts.push([v, r, (r - rf) / v]); }
-  const vmin = Math.min(...pts.map(p => p[0])), vmax = Math.max(...pts.map(p => p[0])), B = 40, env = Array(B).fill(null);
-  for (const p of pts) { const b = Math.min(B - 1, Math.floor((p[0] - vmin) / (vmax - vmin) * B)); if (!env[b] || p[1] > env[b][1]) env[b] = p; }
-  const minV = pts.reduce((a, b) => b[0] < a[0] ? b : a), maxS = pts.reduce((a, b) => b[2] > a[2] ? b : a);
-  const front = []; let best = -1; for (const p of env.filter(Boolean)) if (p[0] >= minV[0] && p[1] > best) { front.push(p); best = p[1]; }
-  mv = { pts, front, minV, maxS, rf, assets: mu.map((m, i) => [vol[i], m]) };
-  document.getElementById("mvStats").innerHTML = statHTML([[maxS[2].toFixed(2), "Best Sharpe ratio", 1], [pct(maxS[1]), "Its expected return"], [pct(minV[0]), "Lowest volatility"]]);
-  drawMV();
-}
-function drawMV(svg = document.getElementById("mvChart")) {
-  const xs = mv.pts.map(p => p[0]), ys = mv.pts.map(p => p[1]);
-  const x0 = 0, x1 = Math.max(...xs, ...mv.assets.map(a => a[0])) * 1.05, y0 = Math.min(mv.rf, ...ys) * 0.9, y1 = Math.max(...ys, ...mv.assets.map(a => a[1])) * 1.08;
-  const f = frame(svg, [x0, x1], [y0, y1], { yfmt: t => pct(t, 0), xlab: t => pct(t, 0) + " vol", xticks: niceTicks(0.05, x1, 4) });
-  const g = el("g", {}, svg), sMin = Math.min(...mv.pts.map(p => p[2])), sMax = mv.maxS[2];
-  for (let k = 0; k < mv.pts.length; k += 4) { const p = mv.pts[k], t = (p[2] - sMin) / (sMax - sMin); el("circle", { cx: f.X(p[0]), cy: f.Y(p[1]), r: 1.6, style: `fill:color-mix(in srgb, var(--acc) ${Math.round(15 + 70 * t)}%, var(--grey))`, opacity: 0.6 }, g); }
-  path(svg, [0, x1], [mv.rf, mv.rf + mv.maxS[2] * x1], f, { stroke: css("--acc"), "stroke-width": 1, "stroke-dasharray": "5 4" });
-  path(svg, mv.front.map(p => p[0]), mv.front.map(p => p[1]), f, { stroke: css("--ink"), "stroke-width": 2.5 });
-  const dot = (p, c, label, dy) => { el("circle", { cx: f.X(p[0]), cy: f.Y(p[1]), r: 7, fill: c, stroke: css("--bg"), "stroke-width": 2 }, svg); const t = el("text", { x: f.X(p[0]) + 11, y: f.Y(p[1]) + dy, fill: css("--ink"), "font-size": 13 }, svg); t.textContent = label; };
-  dot(mv.minV, css("--blue"), "Min variance", 16); dot(mv.maxS, css("--acc"), "Max Sharpe", -8);
-  const cml = el("text", { x: f.X(x1 * 0.08), y: f.Y(mv.rf + mv.maxS[2] * x1 * 0.08) - 8, fill: css("--mute"), "font-size": 12 }, svg); cml.textContent = "Capital market line";
-}
-
-/* 4. Pairs */
-let pr = null;
-function runPairs() {
-  const N = 252 * 8, form = 252 * 4, beta = 0.8; let c = 0, e = 0; const ly = [], lx = [];
-  for (let i = 0; i < N; i++) { c += 0.0003 + 0.012 * randn(); e = 0.95 * e + 0.006 * randn(); lx.push(c); ly.push(beta * c + e + 0.1); }
-  let sx = 0, sy = 0, sxx = 0, sxy = 0; for (let i = 0; i < form; i++) { sx += lx[i]; sy += ly[i]; sxx += lx[i] ** 2; sxy += lx[i] * ly[i]; }
-  const b = (form * sxy - sx * sy) / (form * sxx - sx * sx), spread = ly.map((y, i) => y - b * lx[i]), W = 60, z = [];
-  for (let i = 0; i < N; i++) { if (i < W) { z.push(null); continue; } const win = spread.slice(i - W, i); z.push((spread[i] - mean(win)) / sd(win)); }
-  const rets = []; let pos = 0, trades = 0;
-  for (let i = form; i < N; i++) { const ry = Math.exp(ly[i] - ly[i - 1]) - 1, rx = Math.exp(lx[i] - lx[i - 1]) - 1; let r = pos * (ry - b * rx) / (1 + b); const zt = z[i], old = pos;
-    if (pos === 0) { if (zt > 2) pos = -1; else if (zt < -2) pos = 1; } else if (Math.abs(zt) < 0.5 || Math.abs(zt) > 4) pos = 0;
-    if (pos !== old) { trades++; r -= 0.001; } rets.push(r); }
-  const st = stats(rets);
-  pr = { z, form, eq: st.wealth };
-  document.getElementById("pStats").innerHTML = statHTML([[b.toFixed(2), "Hedge ratio (formation)"], [st.sharpe.toFixed(2), "Sharpe, trading period", 1], [pct(st.mdd, 0), "Max drawdown"], [Math.round(trades / 2), "Round trips"]]);
-  drawPairs();
-}
-function drawPairs() {
-  const svg = document.getElementById("pChart"), xs = pr.z.map((_, i) => i), n = xs.length;
-  const f = frame(svg, [0, n], [-4, 4], { yticks: [-2, -0.5, 0, 0.5, 2], xlab: t => "Year " + t / 252, xticks: yearTicks(n) });
-  el("rect", { x: f.X(pr.form), y: 0, width: f.X(n) - f.X(pr.form), height: f.H - f.m.b, fill: css("--acc"), opacity: 0.06 }, svg);
-  const lbl = el("text", { x: f.X(pr.form) + 6, y: 16, fill: css("--mute"), "font-size": 12 }, svg); lbl.textContent = "Trading period";
-  path(svg, xs, pr.z, f, { stroke: css("--ink"), "stroke-width": 0.8 });
-  for (const [y, c] of [[2, "--acc"], [-2, "--acc"], [0.5, "--blue"], [-0.5, "--blue"]]) path(svg, [0, n], [y, y], f, { stroke: css(c), "stroke-width": 1.2, "stroke-dasharray": "5 4" });
-  const s2 = document.getElementById("pEq"), ex = pr.eq.map((_, i) => i + pr.form);
-  const lo = Math.min(...pr.eq) * 0.98, hi = Math.max(...pr.eq) * 1.02;
-  const g = frame(s2, [0, n], [lo, hi], { yticks: niceTicks(lo, hi, 3), yfmt: t => t.toFixed(2) + "×" });
-  path(s2, ex, pr.eq, g, { stroke: css("--acc"), "stroke-width": 2 });
-}
-
-const runs = { ma: runMA, mc: runMC, mv: runMV, pairs: runPairs };
-function hero() { if (mv) drawMV(document.getElementById("heroChart")); }
-
-runMV(); runMA(); runMC(); runPairs(); hero();
-
-document.addEventListener("click", async e => {
-  const r = e.target.closest("[data-run]"); if (r) { seed = Math.floor(Math.random() * 1e9); runs[r.dataset.run](); if (r.dataset.run === "mv") hero(); return; }
-  const d = e.target.closest("[data-dl]"); if (!d) return;
-  const note = document.getElementById("dlNote");
-  const path = "notebooks/" + d.dataset.dl;
-  try {
-    const dl = window.claude?.use ? await window.claude.use("downloads") : null;
-    if (dl) {
-      const txt = await (await fetch(path)).text();
-      await dl.save({ filename: d.dataset.dl, data: new Blob([txt], { type: "application/x-ipynb+json" }) });
-      return;
-    }
-  } catch (err) {}
-  const a = document.createElement("a"); a.href = path; a.download = d.dataset.dl;
-  document.body.appendChild(a); a.click(); a.remove();
-  if (note) note.textContent = "";
-});
-
-const redraw = { maChart: () => ma && drawMA(), mcChart: () => mc && drawMC(), mvChart: () => mv && drawMV(), pChart: () => pr && drawPairs(), heroChart: () => hero() };
-let last = {};
-const ro = new ResizeObserver(entries => { for (const en of entries) { const id = en.target.id, w = Math.round(en.contentRect.width); if (last[id] === w) continue; last[id] = w; redraw[id] && redraw[id](); } });
-for (const id of Object.keys(redraw)) ro.observe(document.getElementById(id));
-new MutationObserver(() => { last = {}; for (const id of Object.keys(redraw)) redraw[id](); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-}
-</script>
 </body>
 </html>
