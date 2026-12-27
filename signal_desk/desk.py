@@ -7,6 +7,7 @@ No broker connection and no real orders. The code only suggests; nothing is boug
   python desk.py propose             list new ideas you do not already hold
   python desk.py approve 1 3         queue paper orders (filled at the next open)
   python desk.py reject 2            drop an idea
+  python desk.py export             write ../desk.json for the public page
   python desk.py update              fill orders, check stops and time exits, print the account
 """
 import sys, re, json, io, os, time, zipfile, subprocess, urllib.request
@@ -45,7 +46,7 @@ def collect():
     print("insider data for", len(r), "of", len(syms), "companies")
     collect_house()
 
-ROW = re.compile(r"\(([A-Z.]{1,6})\)\s*\[ST\].{0,80}?\b(P|S|S \(partial\)|E)\s+(\d\d/\d\d/\d{4})\s*(\d\d/\d\d/\d{4})\s*\$([\d,]+)", re.S)
+ROW = re.compile(r"\(([A-Z.]{1,6})\)\s*\[ST\].{0,80}?\b(P|S|S \(partial\)|E)\s+(\d\d/\d\d/\d{4})\s*(\d\d/\d\d/\d{4})\s*\$([\d,]+)(?:\s*-\s*\$([\d,]+))?", re.S)
 def collect_house(days=90):
     os.makedirs(D + "ptr", exist_ok=True)
     now = pd.Timestamp.today(); parts = []
@@ -65,8 +66,9 @@ def collect_house(days=90):
         except (OSError, ValueError) as err: print("skipped", r.DocID, err); continue
         read += len(x.strip()) > 200
         for m in ROW.finditer(x):
-            rows.append(dict(ticker=m[1].replace(".", "-"), side=m[2][0], traded=pd.to_datetime(m[3]), filed=r.filed, low=int(m[5].replace(",", "")), member=f"{r.First} {r.Last}"))
-    h = pd.DataFrame(rows).drop_duplicates(); h.to_pickle(D + "house.pkl")
+            rows.append(dict(ticker=m[1].replace(".", "-"), side=m[2][0], traded=pd.to_datetime(m[3]), filed=r.filed, low=int(m[5].replace(",", "")), high=int((m[6] or "0").replace(",", "")), doc=r.DocID, year=r.year, member=re.sub(r"\b(Mr|Mrs|Ms|Dr)\.? ", "", f"{r.First} {r.Last}")))
+    h = pd.DataFrame(rows); h.to_pickle(D + "house.pkl")
+    json.dump(dict(reports=len(t), readable=read), open(D + "house_meta.json", "w"))
     print(f"House: {len(t)} reports, {read} readable (the rest are scans), {len(h)} stock trades")
 
 # ---------- 2. signals ----------
@@ -178,7 +180,25 @@ def backtest():
             res.append(dict(group=n, days=h, trades=len(x), mean=round(x[h].mean() * 100, 2), median=round(x[h].median() * 100, 2), beat_spy=round((x[h] > 0).mean() * 100), t_by_month=round(mo.mean() / (mo.std() / len(mo) ** .5), 2)))
     res = pd.DataFrame(res); res.to_csv("backtest.csv", index=False); print(res.to_string(index=False)); print(r.date.min().date(), r.date.max().date(), r.ticker.nunique(), "companies")
 
+# ---------- 6. public page ----------
+def export(days=60):
+    """Public data only: insider purchases and House trades. The paper account is never exported."""
+    sp = pd.read_csv(D + "sp500.csv"); name = dict(zip(sp.Symbol.str.replace(".", "-"), sp.Security)); raw = pd.read_pickle(D + "insider.pkl"); h = pd.read_pickle(D + "house.pkl")
+    if raw.ticker.nunique() < 450 or len(h) < 50: raise SystemExit("too little data, keeping the old page")
+    now = pd.Timestamp.today().normalize(); a = now - pd.Timedelta(days=days); d = lambda x: str(x.date())
+    raw = raw[raw.Text.str.startswith("Purchase", na=False)].assign(date=lambda x: pd.to_datetime(x["Start Date"])); raw = raw[(raw.date > a) & (raw.date <= now)]
+    g = raw.groupby(["date", "ticker", "Insider"]).agg(role=("Position", "first"), value=("Value", "sum"), shares=("Shares", "sum")).reset_index(); g = g[g.value >= 10_000].sort_values(["date", "value"], ascending=False)
+    ins = [[d(r.date), r.ticker, name.get(r.ticker, ""), r.Insider.title(), str(r.role), int(r.value), int(r.shares)] for r in g.itertuples()]
+    lag = (h.filed - h.traded).dt.days; w = h[(h.filed > a) & h.side.isin(["P", "S"])]; l = lag[w.index]; ok = w[(l >= 0) & (l <= 60)].sort_values(["filed", "traded"], ascending=False)
+    hs = [[d(r.filed), d(r.traded), r.ticker, name.get(r.ticker, ""), r.member, r.side, r.low, r.high, f"{HOUSE}/ptr-pdfs/{r.year}/{r.doc}.pdf"] for r in ok.itertuples()]
+    s = score(); s = s[s.score >= MIN_SCORE]; ideas = []
+    if len(s):
+        C = prices(s.index, now - pd.Timedelta(days=420))[3]; m = C.rolling(200).mean().iloc[-1]; c = C.iloc[-1]
+        ideas = [[t, name.get(t, ""), int(r.score), int(r.insiders), int(r.usd), bool(r.top), int(r.house_buy), int(r.house_sell), round(float(c[t]), 2), round(float(m[t]), 2)] for t, r in s.sort_values(["score", "usd"], ascending=False).iterrows() if t in c and pd.notna(m[t])]
+    out = dict(updated=d(now), days=days, insiders=ins, house=hs, late=int(len(w) - len(ok)), ideas=ideas, companies=int(pd.read_pickle(D + "insider.pkl").ticker.nunique()), **json.load(open(D + "house_meta.json")))
+    json.dump(out, open("../desk.json", "w"), separators=(",", ":")); print("exported", len(ins), "insider purchases,", len(hs), "House trades,", out["late"], "left out,", len(ideas), "scored")
+
 if __name__ == "__main__":
     c = sys.argv[1] if len(sys.argv) > 1 else ""; ids = [int(x) for x in sys.argv[2:]] if c in ("approve", "reject") else []
-    f = {"collect": collect, "house": collect_house, "backtest": backtest, "propose": propose, "update": update, "approve": lambda: decide(ids, True), "reject": lambda: decide(ids, False)}.get(c)
+    f = {"collect": collect, "house": collect_house, "backtest": backtest, "propose": propose, "update": update, "export": export, "approve": lambda: decide(ids, True), "reject": lambda: decide(ids, False)}.get(c)
     f() if f else print(__doc__)

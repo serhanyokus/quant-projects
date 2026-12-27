@@ -1,5 +1,7 @@
 # Signal Desk
 
+**[Open the live page](https://serhanyokus.github.io/quant-projects/desk.html)**
+
 A paper trading system that turns public insider and House trade reports into ideas. A person approves each idea before the paper account acts on it. It has no broker connection.
 
 1. **Collect:** insider purchases for S&P 500 companies (Yahoo Finance) and stock trades from House disclosure reports.
@@ -31,3 +33,5 @@ python desk.py update
 ```
 
 House reports also need `pdftotext` (Poppler). Scanned reports are skipped. Not investment advice.
+
+`python desk.py export` writes the data for the public page. A GitHub Action runs it every business day.
