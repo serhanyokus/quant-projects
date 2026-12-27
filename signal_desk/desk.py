@@ -48,14 +48,19 @@ def collect():
 ROW = re.compile(r"\(([A-Z.]{1,6})\)\s*\[ST\].{0,80}?\b(P|S|S \(partial\)|E)\s+(\d\d/\d\d/\d{4})\s*(\d\d/\d\d/\d{4})\s*\$([\d,]+)", re.S)
 def collect_house(days=90):
     os.makedirs(D + "ptr", exist_ok=True)
-    y = pd.Timestamp.today().year; z = zipfile.ZipFile(io.BytesIO(get(f"{HOUSE}/financial-pdfs/{y}FD.zip")))
-    t = pd.read_csv(io.BytesIO(z.read(f"{y}FD.txt")), sep="\t"); t["filed"] = pd.to_datetime(t.FilingDate)
+    now = pd.Timestamp.today(); parts = []
+    for y in sorted({(now - pd.Timedelta(days=days)).year, now.year}):      # the window can span two years
+        try: z = zipfile.ZipFile(io.BytesIO(get(f"{HOUSE}/financial-pdfs/{y}FD.zip")))
+        except (OSError, zipfile.BadZipFile) as err: print(f"no House list for {y}:", err); continue
+        parts.append(pd.read_csv(io.BytesIO(z.read(f"{y}FD.txt")), sep="\t").assign(year=y))
+    if not parts: raise SystemExit("House data unavailable")
+    t = pd.concat(parts); t["filed"] = pd.to_datetime(t.FilingDate)
     t = t[(t.FilingType == "P") & (t.filed >= pd.Timestamp.today() - pd.Timedelta(days=days))]
     rows, read = [], 0
     for r in t.itertuples():
         f = f"{D}ptr/{r.DocID}.pdf"
         try:
-            if not os.path.exists(f): open(f, "wb").write(get(f"{HOUSE}/ptr-pdfs/{y}/{r.DocID}.pdf")); time.sleep(.3)
+            if not os.path.exists(f): open(f, "wb").write(get(f"{HOUSE}/ptr-pdfs/{r.year}/{r.DocID}.pdf")); time.sleep(.3)
             x = subprocess.run(["pdftotext", "-raw", f, "-"], capture_output=True, text=True).stdout
         except (OSError, ValueError) as err: print("skipped", r.DocID, err); continue
         read += len(x.strip()) > 200
