@@ -15,6 +15,7 @@ Python projects on backtesting, risk and equity research. Which strategies still
 5. **Quant Research Lab** - walk-forward portfolios, trend-following, pairs, factor search, volatility models and a THYAO valuation, about 70 instruments, 2005-2026.
 6. **Optiver volatility** - LightGBM on Kaggle order-book data for 112 stocks. RMSPE 0.235 vs 0.341 for a no-change baseline.
 7. **Market making simulation** - fixed quotes vs the Avellaneda-Stoikov rule on simulated prices, with and without informed traders.
+8. **[Signal Desk](signal_desk/)** - a paper trading system that turns insider and House trade reports into ideas a person approves. No broker connection.
 
 Market data comes from Yahoo Finance through `yfinance`. Notebook 6 needs the Kaggle competition data, and notebook 7 uses simulated prices.
 

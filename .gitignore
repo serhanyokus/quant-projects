@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+signal_desk/data/
+signal_desk/account.json
+signal_desk/proposals.csv
+__pycache__/
