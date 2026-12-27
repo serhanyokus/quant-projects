@@ -13,8 +13,10 @@ Python projects on backtesting, risk and equity research. Which strategies still
 3. **Markowitz efficient frontier** - long-only optimisation with scipy, max Sharpe portfolio, CML, bootstrap of the weights.
 4. **Pairs trading** - cointegration test on KO/PEP and a z-score trading rule tested out of sample.
 5. **Quant Research Lab** - walk-forward portfolios, trend-following, pairs, factor search, volatility models and a THYAO valuation, about 70 instruments, 2005-2026.
+6. **Optiver volatility** - LightGBM on Kaggle order-book data for 112 stocks. RMSPE 0.235 vs 0.341 for a no-change baseline.
+7. **Market making simulation** - fixed quotes vs the Avellaneda-Stoikov rule on simulated prices, with and without informed traders.
 
-All data comes from Yahoo Finance through `yfinance`.
+Market data comes from Yahoo Finance through `yfinance`. Notebook 6 needs the Kaggle competition data, and notebook 7 uses simulated prices.
 
 ## Running
 
@@ -25,7 +27,7 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-`checks/` has a NautilusTrader cross-check of one backtest and a test of the Kronos forecasting model. Run notebook 5 from the `notebooks` folder first, then run the checks from there too, e.g. `python ../checks/nautilus_check.py`.
+`checks/` has a NautilusTrader cross-check of one backtest and a test of the Kronos forecasting model, plus the Freqtrade strategy used for the Bitcoin test. Run notebook 5 from the `notebooks` folder first, then run the checks from there too, e.g. `python ../checks/nautilus_check.py`.
 
 ## Limits
 

@@ -1,5 +1,6 @@
 arch
 cvxpy
+lightgbm
 matplotlib
 numpy
 pandas
