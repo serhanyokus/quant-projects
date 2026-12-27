@@ -17,6 +17,8 @@ Python projects on backtesting, risk and equity research. Which strategies still
 7. **Market making simulation** - fixed quotes vs the Avellaneda-Stoikov rule on simulated prices, with and without informed traders.
 8. **[Signal Desk](signal_desk/)** - a paper trading system that turns insider and House trade reports into ideas a person approves. No broker connection. `institutions.py` adds what large holders and ARK funds did with a stock.
 9. **[Bull vs bear debate](debate/)** - AI roles argue over a US company's SEC filings and a referee decides. Every figure is checked against the filed facts.
+10. **[Research workspace](workspace/)** - ask for a backtest in plain English, and review a trade journal for poor decisions rather than bad luck.
+11. **[Executive voice test](checks/earnings_voice/)** - does a tense voice on an earnings call predict the stock? 44 real recordings, and the answer here is no.
 
 Market data comes from Yahoo Finance through `yfinance`. Notebook 6 needs the Kaggle competition data, and notebook 7 uses simulated prices.
 

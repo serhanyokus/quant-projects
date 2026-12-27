@@ -1,0 +1,68 @@
+{
+ "n": 27,
+ "stress~next20": [
+  -0.071,
+  0.718
+ ],
+ "pitch~next20": [
+  -0.041,
+  0.832
+ ],
+ "pitch_sd~next20": [
+  -0.079,
+  0.698
+ ],
+ "pause~next20": [
+  -0.058,
+  0.774
+ ],
+ "filler~next20": [
+  -0.032,
+  0.881
+ ],
+ "stress~next5": [
+  -0.138,
+  0.49
+ ],
+ "pitch~next5": [
+  0.109,
+  0.597
+ ],
+ "pitch_sd~next5": [
+  0.021,
+  0.915
+ ],
+ "pause~next5": [
+  0.071,
+  0.726
+ ],
+ "filler~next5": [
+  -0.266,
+  0.189
+ ],
+ "stress~reaction": [
+  -0.228,
+  0.256
+ ],
+ "pitch~reaction": [
+  -0.091,
+  0.65
+ ],
+ "pitch_sd~reaction": [
+  -0.052,
+  0.79
+ ],
+ "pause~reaction": [
+  -0.184,
+  0.358
+ ],
+ "filler~reaction": [
+  -0.165,
+  0.406
+ ],
+ "next20 tense half, calm half": [
+  -2.1,
+  0.6
+ ],
+ "smallest correlation this sample could show (80% power)": 0.52
+}

@@ -7,3 +7,5 @@ signal_desk/account.json
 signal_desk/proposals.csv
 __pycache__/
 checks/hummingbot/btc.csv
+asked.jsonl
+work/

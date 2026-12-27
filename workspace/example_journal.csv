@@ -1,0 +1,26 @@
+ticker,bought,entry,sold,exit,shares,stop,target,reason,against,account
+AMD,2024-07-16,179.69,2024-07-17,167.11,71,167.11,197.66,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+DIS,2024-07-25,90.08,2024-11-06,99.09,142,83.77,99.09,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+MSFT,2024-07-29,431.58,2024-08-05,389.17,29,401.37,474.74,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+XOM,2024-08-02,115.97,2024-09-11,107.85,110,107.85,127.57,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+AMD,2024-08-08,131.97,2024-08-15,145.17,97,122.73,145.17,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+PFE,2024-08-12,28.58,2024-11-11,26.58,450,26.58,31.44,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+CAT,2024-08-20,345.0,2024-09-24,379.5,111,320.85,379.5,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+AMD,2024-08-21,156.12,2024-08-28,145.19,82,145.19,171.73,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+AMD,2024-08-27,150.13,2024-09-03,139.62,85,139.62,165.14,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+KO,2024-08-29,71.9,2024-10-23,66.87,178,66.87,79.09,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+JPM,2024-09-09,215.19,2024-11-06,236.71,59,200.13,236.71,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+XOM,2024-09-18,114.11,2024-10-07,125.52,112,106.12,125.52,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+AMD,2024-09-19,153.81,2024-10-04,169.19,83,143.04,169.19,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+MSFT,2024-09-27,431.52,2025-02-24,401.31,29,401.31,474.67,Pullback in an uptrend with improving margins,,100000
+AAPL,2024-10-04,227.9,2024-12-11,250.69,56,211.95,250.69,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+AMD,2024-10-14,167.77,2024-10-15,156.03,76,156.03,184.55,Pullback in an uptrend with improving margins,,100000
+CAT,2024-10-23,386.95,2024-10-24,387.06,33,359.86,425.65,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+NKE,2024-10-24,80.5,2024-11-18,74.87,349,74.87,88.55,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+AMD,2024-10-28,158.5,2024-11-13,139.3,81,147.4,174.35,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+XOM,2024-11-04,116.07,2026-01-14,127.68,110,,127.68,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+CAT,2024-11-05,377.13,2024-11-06,414.84,34,350.73,414.84,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+KO,2024-11-12,63.68,2025-02-19,70.05,201,,70.05,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+JPM,2024-11-15,241.46,2025-01-23,265.61,53,224.56,265.61,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+CAT,2024-11-18,386.0,2024-12-20,358.5,99,358.98,424.6,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
+NKE,2024-12-23,76.33,2025-01-13,70.99,369,70.99,83.96,Pullback in an uptrend with improving margins,Valuation is high and growth could slow,100000
