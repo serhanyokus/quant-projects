@@ -1,6 +1,10 @@
-pandas
-numpy
+arch
+cvxpy
 matplotlib
-yfinance
+numpy
+pandas
+scikit-learn
 scipy
+skfolio
 statsmodels
+yfinance

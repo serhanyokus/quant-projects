@@ -1,11 +1,18 @@
 # quant-projects
 
-Some Python notebooks I made while learning quant finance.
+Python projects on backtesting, risk and equity research. Which strategies still work on data they were not chosen on?
+
+**Site:** https://serhanyokus.github.io/quant-projects
+
+![Summary](figures/summary.png)
+
+## Notebooks
 
 1. **MA crossover backtest** - 50/200 day moving average rule on SPY vs buy and hold, with costs and an out of sample check of the parameters.
 2. **Monte Carlo VaR / ES** - simulated 12 month returns for a 4 asset portfolio (normal and bootstrap), plus a stress test.
 3. **Markowitz efficient frontier** - long-only optimisation with scipy, max Sharpe portfolio, CML, bootstrap of the weights.
 4. **Pairs trading** - cointegration test on KO/PEP and a z-score trading rule tested out of sample.
+5. **Quant Research Lab** - walk-forward portfolios, trend-following, pairs, factor search, volatility models and a THYAO valuation, about 70 instruments, 2005-2026.
 
 All data comes from Yahoo Finance through `yfinance`.
 
@@ -17,3 +24,9 @@ The easiest way is Google Colab: open a notebook from the `notebooks` folder and
 pip install -r requirements.txt
 jupyter notebook
 ```
+
+`checks/` has a NautilusTrader cross-check of one backtest and a test of the Kronos forecasting model. Run notebook 5 from the `notebooks` folder first, then run the checks from there too, e.g. `python ../checks/nautilus_check.py`.
+
+## Limits
+
+The stock list holds companies that are large today (survivorship bias), costs are fixed, and Yahoo data changes slightly between downloads. Not investment advice.
