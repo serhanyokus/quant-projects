@@ -15,7 +15,8 @@ Python projects on backtesting, risk and equity research. Which strategies still
 5. **Quant Research Lab** - walk-forward portfolios, trend-following, pairs, factor search, volatility models and a THYAO valuation, about 70 instruments, 2005-2026.
 6. **Optiver volatility** - LightGBM on Kaggle order-book data for 112 stocks. RMSPE 0.235 vs 0.341 for a no-change baseline.
 7. **Market making simulation** - fixed quotes vs the Avellaneda-Stoikov rule on simulated prices, with and without informed traders.
-8. **[Signal Desk](signal_desk/)** - a paper trading system that turns insider and House trade reports into ideas a person approves. No broker connection.
+8. **[Signal Desk](signal_desk/)** - a paper trading system that turns insider and House trade reports into ideas a person approves. No broker connection. `institutions.py` adds what large holders and ARK funds did with a stock.
+9. **[Bull vs bear debate](debate/)** - AI roles argue over a US company's SEC filings and a referee decides. Every figure is checked against the filed facts.
 
 Market data comes from Yahoo Finance through `yfinance`. Notebook 6 needs the Kaggle competition data, and notebook 7 uses simulated prices.
 
@@ -28,7 +29,7 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-`checks/` has a NautilusTrader cross-check of one backtest and a test of the Kronos forecasting model, plus the Freqtrade strategy used for the Bitcoin test. Run notebook 5 from the `notebooks` folder first, then run the checks from there too, e.g. `python ../checks/nautilus_check.py`.
+`checks/` has a NautilusTrader cross-check of one backtest and a test of the Kronos forecasting model, plus the Freqtrade strategy used for the Bitcoin test. `checks/hummingbot/` tests market making on 60 days of one-minute Bitcoin prices in Hummingbot's own engine. Run notebook 5 from the `notebooks` folder first, then run the checks from there too, e.g. `python ../checks/nautilus_check.py`.
 
 ## Limits
 

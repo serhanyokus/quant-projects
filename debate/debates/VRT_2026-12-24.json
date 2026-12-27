@@ -1,0 +1,332 @@
+{
+ "ticker": "VRT",
+ "name": "Vertiv Holdings Co",
+ "date": "2026-12-24",
+ "facts": {
+  "revenue_ytd_musd": 10236.6,
+  "revenue_ytd_prior_musd": 7349.9,
+  "revenue_ytd_growth_pct": 39.28,
+  "revenue_ttm_musd": 13116.6,
+  "revenue_quarter_musd": 4312.8,
+  "revenue_quarter_growth_pct": 61.18,
+  "operating_income_ytd_musd": 2061.8,
+  "operating_income_ytd_prior_musd": 1249.8,
+  "operating_income_ytd_growth_pct": 64.97,
+  "operating_income_ttm_musd": 2641.7,
+  "operating_income_quarter_musd": 983.8,
+  "operating_income_quarter_growth_pct": 90.4,
+  "net_income_ytd_musd": 1652.4,
+  "net_income_ytd_prior_musd": 887.2,
+  "net_income_ytd_growth_pct": 86.25,
+  "net_income_ttm_musd": 2098.0,
+  "net_income_quarter_musd": 764.5,
+  "net_income_quarter_growth_pct": 91.84,
+  "operating_cash_flow_ytd_musd": 2660.6,
+  "operating_cash_flow_ytd_prior_musd": 1108.9,
+  "operating_cash_flow_ytd_growth_pct": 139.93,
+  "operating_cash_flow_ttm_musd": 3665.5,
+  "capex_ytd_musd": 425.0,
+  "capex_ytd_prior_musd": 126.7,
+  "capex_ytd_growth_pct": 235.44,
+  "capex_ttm_musd": 518.3,
+  "receivables_musd": 4379.7,
+  "receivables_year_end_musd": 3109.0,
+  "receivables_change_ytd_musd": 1270.7,
+  "receivables_change_ytd_pct": 40.87,
+  "inventory_musd": 3288.4,
+  "inventory_year_end_musd": 1456.5,
+  "inventory_change_ytd_musd": 1831.9,
+  "inventory_change_ytd_pct": 125.77,
+  "customer_prepayments_musd": 4120.5,
+  "customer_prepayments_year_end_musd": 1814.7,
+  "customer_prepayments_change_ytd_musd": 2305.8,
+  "customer_prepayments_change_ytd_pct": 127.06,
+  "long_term_debt_musd": 2925.1,
+  "long_term_debt_year_end_musd": 2892.1,
+  "long_term_debt_change_ytd_musd": 33.0,
+  "long_term_debt_change_ytd_pct": 1.14,
+  "cash_musd": 3512.9,
+  "cash_year_end_musd": 1728.4,
+  "cash_change_ytd_musd": 1784.5,
+  "cash_change_ytd_pct": 103.25,
+  "equity_musd": 5502.0,
+  "equity_year_end_musd": 3941.3,
+  "equity_change_ytd_musd": 1560.7,
+  "equity_change_ytd_pct": 39.6,
+  "operating_margin_ttm_pct": 20.14,
+  "operating_margin_quarter_pct": 22.81,
+  "free_cash_flow_ytd_musd": 2235.6,
+  "prepayments_share_of_ytd_cash_flow_pct": 86.66,
+  "price_usd": 185.55,
+  "market_cap_musd": 71447.96,
+  "forward_pe": 18.79,
+  "trailing_pe": 34.68,
+  "analyst_target_usd": 306.89,
+  "net_debt_musd": -587.8,
+  "ev_to_operating_income": 26.82,
+  "fcf_yield_pct": 4.4,
+  "ma50_usd": 195.16,
+  "ma200_usd": 264.48,
+  "high_52w_usd": 379.56,
+  "low_52w_usd": 158.58,
+  "below_52w_high_pct": -51.11,
+  "volatility_1y_pct": 74.06,
+  "return_1y_pct": 11.74,
+  "max_drawdown_1y_pct": -55.79,
+  "us_10y_yield_pct": 5.03,
+  "us_10y_change_3m_pp": -0.21,
+  "vix": 14.82,
+  "beta_1y": 2.7
+ },
+ "sources": {
+  "revenue_ytd_musd": "SEC 10-Q filed 2026-10-28, 2026-01-01 to 2026-09-30",
+  "revenue_ytd_prior_musd": "SEC 10-Q filed 2026-10-28",
+  "revenue_ytd_growth_pct": "computed",
+  "revenue_ttm_musd": "computed: last year + this year to date - prior year to date",
+  "revenue_quarter_musd": "SEC 10-Q filed 2026-10-28",
+  "revenue_quarter_growth_pct": "computed",
+  "operating_income_ytd_musd": "SEC 10-Q filed 2026-10-28, 2026-01-01 to 2026-09-30",
+  "operating_income_ytd_prior_musd": "SEC 10-Q filed 2026-10-28",
+  "operating_income_ytd_growth_pct": "computed",
+  "operating_income_ttm_musd": "computed: last year + this year to date - prior year to date",
+  "operating_income_quarter_musd": "SEC 10-Q filed 2026-10-28",
+  "operating_income_quarter_growth_pct": "computed",
+  "net_income_ytd_musd": "SEC 10-Q filed 2026-10-28, 2026-01-01 to 2026-09-30",
+  "net_income_ytd_prior_musd": "SEC 10-Q filed 2026-10-28",
+  "net_income_ytd_growth_pct": "computed",
+  "net_income_ttm_musd": "computed: last year + this year to date - prior year to date",
+  "net_income_quarter_musd": "SEC 10-Q filed 2026-10-28",
+  "net_income_quarter_growth_pct": "computed",
+  "operating_cash_flow_ytd_musd": "SEC 10-Q filed 2026-10-28, 2026-01-01 to 2026-09-30",
+  "operating_cash_flow_ytd_prior_musd": "SEC 10-Q filed 2026-10-28",
+  "operating_cash_flow_ytd_growth_pct": "computed",
+  "operating_cash_flow_ttm_musd": "computed: last year + this year to date - prior year to date",
+  "capex_ytd_musd": "SEC 10-Q filed 2026-10-28, 2026-01-01 to 2026-09-30",
+  "capex_ytd_prior_musd": "SEC 10-Q filed 2026-10-28",
+  "capex_ytd_growth_pct": "computed",
+  "capex_ttm_musd": "computed: last year + this year to date - prior year to date",
+  "receivables_musd": "SEC 10-Q filed 2026-10-28, at 2026-09-30",
+  "receivables_year_end_musd": "SEC, prior year end",
+  "receivables_change_ytd_musd": "computed",
+  "receivables_change_ytd_pct": "computed",
+  "inventory_musd": "SEC 10-Q filed 2026-10-28, at 2026-09-30",
+  "inventory_year_end_musd": "SEC, prior year end",
+  "inventory_change_ytd_musd": "computed",
+  "inventory_change_ytd_pct": "computed",
+  "customer_prepayments_musd": "SEC 10-Q filed 2026-10-28, at 2026-09-30",
+  "customer_prepayments_year_end_musd": "SEC, prior year end",
+  "customer_prepayments_change_ytd_musd": "computed",
+  "customer_prepayments_change_ytd_pct": "computed",
+  "long_term_debt_musd": "SEC 10-Q filed 2026-10-28, at 2026-09-30",
+  "long_term_debt_year_end_musd": "SEC, prior year end",
+  "long_term_debt_change_ytd_musd": "computed",
+  "long_term_debt_change_ytd_pct": "computed",
+  "cash_musd": "SEC 10-Q filed 2026-10-28, at 2026-09-30",
+  "cash_year_end_musd": "SEC, prior year end",
+  "cash_change_ytd_musd": "computed",
+  "cash_change_ytd_pct": "computed",
+  "equity_musd": "SEC 10-Q filed 2026-10-28, at 2026-09-30",
+  "equity_year_end_musd": "SEC, prior year end",
+  "equity_change_ytd_musd": "computed",
+  "equity_change_ytd_pct": "computed",
+  "operating_margin_ttm_pct": "computed",
+  "operating_margin_quarter_pct": "computed",
+  "free_cash_flow_ytd_musd": "computed",
+  "prepayments_share_of_ytd_cash_flow_pct": "computed: rise in customer prepayments / operating cash flow",
+  "price_usd": "Yahoo Finance, 2026-12-24",
+  "market_cap_musd": "Yahoo Finance, 2026-12-24",
+  "forward_pe": "Yahoo Finance, 2026-12-24",
+  "trailing_pe": "Yahoo Finance, 2026-12-24",
+  "analyst_target_usd": "Yahoo Finance, 2026-12-24",
+  "net_debt_musd": "computed: long-term debt - cash",
+  "ev_to_operating_income": "computed",
+  "fcf_yield_pct": "computed",
+  "ma50_usd": "Yahoo Finance, 2026-12-24",
+  "ma200_usd": "Yahoo Finance, 2026-12-24",
+  "high_52w_usd": "Yahoo Finance, 2026-12-24",
+  "low_52w_usd": "Yahoo Finance, 2026-12-24",
+  "below_52w_high_pct": "computed",
+  "volatility_1y_pct": "computed",
+  "return_1y_pct": "computed",
+  "max_drawdown_1y_pct": "computed",
+  "us_10y_yield_pct": "Yahoo Finance, 2026-12-24",
+  "us_10y_change_3m_pp": "computed",
+  "vix": "Yahoo Finance, 2026-12-24",
+  "beta_1y": "computed against SPY"
+ },
+ "headlines": [
+  [
+   "3 Export Stocks With Limited China Exposure as Recession Fears Rise",
+   "2026-12-27"
+  ],
+  [
+   "Vertiv Holdings Co Is 16% of a $3.2 Billion Fund\u2019s Stock Portfolio. It\u2019s Fallen 23% Since Sept. 30",
+   "2026-12-26"
+  ],
+  [
+   "Opinion: There\u2019s \u201c160 Gigawatts of Demand\u201d and Only 43 of Supply, per Dan Ives. Nvidia\u2019s Ceiling Is Power",
+   "2026-12-25"
+  ],
+  [
+   "3 Grid Equipment Stocks to Watch as Power Bottlenecks Persist in 2027",
+   "2026-12-24"
+  ],
+  [
+   "Is Vertiv Stock Fairly Priced Against Its Peers?",
+   "2026-12-24"
+  ],
+  [
+   "Best Growth Stocks to Buy for December 24th",
+   "2026-12-24"
+  ],
+  [
+   "Caterpillar vs. Vertiv: Which Industrial Stock Is a Better Buy for 2027?",
+   "2026-12-23"
+  ],
+  [
+   "What Matters Now For Vertiv Stock?",
+   "2026-12-23"
+  ]
+ ],
+ "statements": {
+  "Bull": {
+   "points": [
+    {
+     "claim": "Growth is accelerating: quarterly revenue rose 61% from a year earlier, against 39% for the year to date.",
+     "facts": [
+      "revenue_quarter_growth_pct",
+      "revenue_ytd_growth_pct"
+     ],
+     "strength": 5,
+     "unsupported": []
+    },
+    {
+     "claim": "Profit is growing faster than sales. Quarterly operating income rose 90% and the quarterly margin reached 22.8%, above the 20.1% of the last twelve months.",
+     "facts": [
+      "operating_income_quarter_growth_pct",
+      "operating_margin_quarter_pct",
+      "operating_margin_ttm_pct"
+     ],
+     "strength": 4,
+     "unsupported": []
+    },
+    {
+     "claim": "The price has already fallen 51% from its high, and the company holds more cash than long-term debt. Forward earnings cost 18.8x.",
+     "facts": [
+      "below_52w_high_pct",
+      "net_debt_musd",
+      "forward_pe"
+     ],
+     "strength": 4,
+     "unsupported": []
+    }
+   ],
+   "weakest_link": "The forward multiple is only cheap if orders keep turning into sales at this pace."
+  },
+  "Bear": {
+   "points": [
+    {
+     "claim": "Customer prepayments rose by $2.3 billion this year, equal to 87% of operating cash flow. That cash is owed back as future deliveries, and it stops growing when orders slow.",
+     "facts": [
+      "customer_prepayments_change_ytd_musd",
+      "prepayments_share_of_ytd_cash_flow_pct"
+     ],
+     "strength": 5,
+     "unsupported": []
+    },
+    {
+     "claim": "Inventory is up 126% since year end while revenue is up 39%. Either deliveries are about to jump or stock is running ahead of demand.",
+     "facts": [
+      "inventory_change_ytd_pct",
+      "revenue_ytd_growth_pct"
+     ],
+     "strength": 4,
+     "unsupported": []
+    },
+    {
+     "claim": "The price is well below its 200-day average of $264 and still under the 50-day average of $195. The market has not accepted the earnings growth yet.",
+     "facts": [
+      "ma200_usd",
+      "ma50_usd",
+      "price_usd"
+     ],
+     "strength": 3,
+     "unsupported": []
+    }
+   ],
+   "weakest_link": "Prepayments are also evidence of committed customers, so they are a timing risk rather than proof of weak demand."
+  },
+  "Macro": {
+   "points": [
+    {
+     "claim": "The stock moves 2.7 times as much as the US market, so a general fall in shares matters more here than company news.",
+     "facts": [
+      "beta_1y"
+     ],
+     "strength": 4,
+     "unsupported": []
+    },
+    {
+     "claim": "The 10-year yield is 5.03%, a high hurdle for a company valued on distant growth. It fell 0.21 points over three months, which helps a little.",
+     "facts": [
+      "us_10y_yield_pct",
+      "us_10y_change_3m_pp"
+     ],
+     "strength": 3,
+     "unsupported": []
+    },
+    {
+     "claim": "The VIX is 14.8, so protection against a market fall is cheap now. Calm markets also leave more room for a shock.",
+     "facts": [
+      "vix"
+     ],
+     "strength": 2,
+     "unsupported": []
+    }
+   ],
+   "weakest_link": "The facts do not include data-centre spending plans, which matter more to this company than rates."
+  },
+  "Risk": {
+   "points": [
+    {
+     "claim": "Annual volatility is 74%, so a normal month is a move of about a fifth of the price in either direction.",
+     "facts": [
+      "volatility_1y_pct"
+     ],
+     "strength": 5,
+     "unsupported": []
+    },
+    {
+     "claim": "The largest fall in the past year was 56%, so position size should come from the stop distance, not from conviction.",
+     "facts": [
+      "max_drawdown_1y_pct"
+     ],
+     "strength": 4,
+     "unsupported": []
+    },
+    {
+     "claim": "Liquidity is not the concern: cash of $3.5 billion exceeds long-term debt of $2.9 billion.",
+     "facts": [
+      "cash_musd",
+      "long_term_debt_musd"
+     ],
+     "strength": 3,
+     "unsupported": []
+    }
+   ],
+   "weakest_link": "Volatility is measured over a year with one very large fall, so it may overstate the next year."
+  }
+ },
+ "verdict": {
+  "bull_score": 7,
+  "bear_score": 6,
+  "deciding_claim": "Customer prepayments equal 87% of this year's operating cash flow.",
+  "reason": "The growth is real and filed, and the multiple is no longer extreme. But most of this year's cash came from customers paying early, so the cash flow has not yet been tested without rising orders. The bull leads by one point, which is not enough.",
+  "would_change_it": [
+   "To BUY: prepayments stop rising and operating cash flow still covers net income.",
+   "To AVOID: inventory keeps growing faster than revenue for two more quarters."
+  ],
+  "verdict": "WAIT"
+ },
+ "written_by": "Written with an AI model playing every role in turn, from the figures in this file."
+}
